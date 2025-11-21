@@ -1,0 +1,89 @@
+services:
+  # API Gateway and Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: githard-frontend
+    ports:
+      - "5001:5001"
+    environment:
+      - HARDWARE_SERVICE_URL=http://hardware-service:5002
+      - PROJECT_SERVICE_URL=http://project-service:5003
+      - USER_SERVICE_URL=http://user-service:5004
+      - PORT=5001
+      - FLASK_DEBUG=False
+    depends_on:
+      hardware-service:
+        condition: service_healthy
+      project-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - githard-network
+
+  # Hardware Service
+  hardware-service:
+    build:
+      context: ../githard-hardware-service
+      dockerfile: Dockerfile
+    container_name: githard-hardware-service
+    ports:
+      - "5002:5002"
+    env_file:
+      - ../githard-hardware-service/.env
+    restart: unless-stopped
+    networks:
+      - githard-network
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5002/')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Project Service
+  project-service:
+    build:
+      context: ../githard-project-service/APAD-Fall2025/backend
+      dockerfile: Dockerfile
+    container_name: githard-project-service
+    ports:
+      - "5003:5003"
+    env_file:
+      - ../githard-project-service/APAD-Fall2025/backend/.env
+    restart: unless-stopped
+    networks:
+      - githard-network
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5003/')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # User Service
+  user-service:
+    build:
+      context: ../githard-user-service
+      dockerfile: Dockerfile
+    container_name: githard-user-service
+    ports:
+      - "5004:5004"
+    env_file:
+      - ../githard-user-service/.env
+    restart: unless-stopped
+    networks:
+      - githard-network
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5004/')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  githard-network:
+    driver: bridge

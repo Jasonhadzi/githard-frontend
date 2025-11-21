@@ -1,0 +1,14 @@
+{
+  "name": "githard-frontend",
+  "version": "1.0.0",
+  "description": "Frontend and API Gateway for Githard microservices",
+  "scripts": {
+    "build": "cd client && npm install && npm run build",
+    "start": "cd server && gunicorn app:app --bind 0.0.0.0:$PORT",
+    "heroku-postbuild": "cd client && npm install && npm run build && mkdir -p ../server/build && cp -r build/* ../server/build/"
+  },
+  "engines": {
+    "node": "18.x",
+    "npm": "9.x"
+  }
+}
