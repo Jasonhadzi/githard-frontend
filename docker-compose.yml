@@ -11,6 +11,7 @@ services:
       - HARDWARE_SERVICE_URL=http://hardware-service:5002
       - PROJECT_SERVICE_URL=http://project-service:5003
       - USER_SERVICE_URL=http://user-service:5004
+      - DEWEY_SERVICE_URL=http://dewey-service:5000
       - PORT=5001
       - FLASK_DEBUG=False
     depends_on:
@@ -19,6 +20,8 @@ services:
       project-service:
         condition: service_healthy
       user-service:
+        condition: service_healthy
+      dewey-service:
         condition: service_healthy
     restart: unless-stopped
     networks:
@@ -79,6 +82,26 @@ services:
       - githard-network
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5004/')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Dewey Service
+  dewey-service:
+    build:
+      context: ../dewey
+      dockerfile: backend/Dockerfile
+    container_name: githard-dewey-service
+    ports:
+      - "5005:5000"
+    env_file:
+      - ../dewey/backend/.env.docker
+    restart: unless-stopped
+    networks:
+      - githard-network
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000/api/brands')\""]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import LoadingSpinner from './LoadingSpinner';
+import NavigationBar from './NavigationBar';
 
 function HardwareManager({ hwSetName, projectId, userId }) {
 
@@ -213,7 +214,9 @@ function HardwareManager({ hwSetName, projectId, userId }) {
   };
 
   return (
-    <div style={styles.hwContainer}> 
+    <div>
+      <NavigationBar />
+      <div style={{...styles.hwContainer, paddingTop: '70px'}}> 
       <h3 style={styles.header}>Hardware Set: {hwSetName}</h3>
       {isLoadingHwInfo ? (
         <div style={{ textAlign: "center", padding: "20px" }}>
@@ -298,6 +301,7 @@ function HardwareManager({ hwSetName, projectId, userId }) {
           )}
         </>
       )}
+      </div>
     </div>
   );
 }
@@ -369,21 +373,26 @@ function HomePage() {
 
   if (!userId || !projectId || !hwSetName) {
     return (
-      <div style={styles.container}>
-        <div style={styles.card}>
-          <h2>Invalid URL</h2>
-          <p>Missing required parameters</p>
-          <button style={styles.button} onClick={() => navigate('/')}>
-            Go to Login
-          </button>
+      <div>
+        <NavigationBar />
+        <div style={{...styles.container, paddingTop: '70px'}}>
+          <div style={styles.card}>
+            <h2>Invalid URL</h2>
+            <p>Missing required parameters</p>
+            <button style={styles.button} onClick={() => navigate('/')}>
+              Go to Login
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
+    <div>
+      <NavigationBar />
+      <div style={{...styles.container, paddingTop: '70px'}}>
+        <div style={styles.card}>
         <h1 style={styles.title}>Hardware Management</h1>
         <p style={styles.subtitle}>Project: {projectId} | User: {userId}</p>
 
@@ -400,6 +409,7 @@ function HomePage() {
           <button style={styles.button} onClick={handleLogout}>
             Logout
           </button>
+        </div>
         </div>
       </div>
     </div>

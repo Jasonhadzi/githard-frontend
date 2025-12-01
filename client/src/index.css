@@ -3,9 +3,7 @@ body {
   font-family: Arial, sans-serif;
   background: linear-gradient(135deg, #87c4f9, #00f2fe);
   height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  cursor: default !important;
 }
 
 .app-container {
@@ -67,11 +65,7 @@ body {
   margin-bottom: 10px;
 }
 
-body {
-  background-color: #6dd5fa;
-  margin: 0;
-  font-family: Arial, sans-serif;
-}
+/* Removed duplicate body styles - using the one above */
 
 .centered-container {
   display: flex;

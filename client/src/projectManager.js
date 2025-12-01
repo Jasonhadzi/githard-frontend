@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoadingSpinner from './LoadingSpinner';
+import NavigationBar from './NavigationBar';
 
 function ProjectManager() {
   const navigate = useNavigate();
@@ -141,8 +142,10 @@ function ProjectManager() {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
+    <div>
+      <NavigationBar />
+      <div style={{...styles.container, paddingTop: '70px'}}>
+        <div style={styles.card}>
         <h2 style={styles.title}>Welcome, {userId} !</h2>
 
         <h3>Create New Project</h3>
@@ -191,6 +194,7 @@ function ProjectManager() {
         <button style={styles.secondaryButton} onClick={handleLogout}>
             Logout
         </button>
+        </div>
       </div>
     </div>
   );

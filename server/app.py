@@ -15,6 +15,7 @@ app.config['DEBUG'] = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
 HARDWARE_SERVICE_URL = os.environ.get('HARDWARE_SERVICE_URL', 'http://localhost:5002')
 PROJECT_SERVICE_URL = os.environ.get('PROJECT_SERVICE_URL', 'http://localhost:5003')
 USER_SERVICE_URL = os.environ.get('USER_SERVICE_URL', 'http://localhost:5004')
+DEWEY_SERVICE_URL = os.environ.get('DEWEY_SERVICE_URL', 'http://localhost:5005')
 
 def forward_request(service_url, endpoint, method='GET', data=None, params=None):
     """
@@ -314,6 +315,28 @@ def get_all_hw_names():
     response_data, status_code = forward_request(
         HARDWARE_SERVICE_URL, 
         '/get_all_hw_names', 
+        method='GET'
+    )
+    return jsonify(response_data), status_code
+
+# ==================== DEWEY SERVICE ROUTES ====================
+
+@app.route('/api/brands', methods=['GET'])
+def get_brands():
+    """Forward brands request to dewey service"""
+    response_data, status_code = forward_request(
+        DEWEY_SERVICE_URL, 
+        '/api/brands', 
+        method='GET'
+    )
+    return jsonify(response_data), status_code
+
+@app.route('/api/daily-spend', methods=['GET'])
+def get_daily_spend():
+    """Forward daily spend request to dewey service"""
+    response_data, status_code = forward_request(
+        DEWEY_SERVICE_URL, 
+        '/api/daily-spend', 
         method='GET'
     )
     return jsonify(response_data), status_code

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoadingSpinner from './LoadingSpinner';
+import NavigationBar from './NavigationBar';
 
 function UserDashboard() {
   const navigate = useNavigate();
@@ -48,6 +49,7 @@ function UserDashboard() {
   const handleProjectClick = (projectId) => {
     navigate(`/project/${userId}/${encodeURIComponent(projectId)}`);
   };
+
 
   const styles = {
     container: {
@@ -162,8 +164,10 @@ function UserDashboard() {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
+    <div>
+      <NavigationBar />
+      <div style={{...styles.container, paddingTop: '70px'}}>
+        <div style={styles.card}>
         <h1 style={styles.title}>Welcome, {userId}!</h1>
         <p style={styles.subtitle}>Here are your projects</p>
 
@@ -211,6 +215,7 @@ function UserDashboard() {
           <button style={styles.secondaryButton} onClick={handleLogout}>
             Logout
           </button>
+        </div>
         </div>
       </div>
     </div>

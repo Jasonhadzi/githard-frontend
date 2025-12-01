@@ -6,6 +6,7 @@ import ProjectDashboard from './projectDashboard';
 import HomePage from './HomePage';
 import UserDashboard from './UserDashboard';
 import ProtectedRoute from './ProtectedRoute';
+import DeweyAnalytics from './DeweyAnalytics';
 
 function App() {
   return (
@@ -30,6 +31,11 @@ function App() {
         <Route path="/hw/:userId/:projectId/:hwSetName" element={
           <ProtectedRoute>
             <HomePage />
+          </ProtectedRoute>
+        } />
+        <Route path="/dewey" element={
+          <ProtectedRoute>
+            <DeweyAnalytics />
           </ProtectedRoute>
         } />
       </Routes>

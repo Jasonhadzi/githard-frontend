@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import LoadingSpinner from './LoadingSpinner';
+import NavigationBar from './NavigationBar';
 
 function ProjectDashboard() {
   const navigate = useNavigate();
@@ -163,11 +164,14 @@ function ProjectDashboard() {
 
   if (isLoading) {
     return (
-      <div style={styles.container}>
-        <div style={styles.card}>
-          <div style={styles.loadingContainer}>
-            <LoadingSpinner size={32} />
-            <p>Loading project details...</p>
+      <div>
+        <NavigationBar />
+        <div style={{...styles.container, paddingTop: '70px'}}>
+          <div style={styles.card}>
+            <div style={styles.loadingContainer}>
+              <LoadingSpinner size={32} />
+              <p>Loading project details...</p>
+            </div>
           </div>
         </div>
       </div>
@@ -176,19 +180,24 @@ function ProjectDashboard() {
 
   if (!project) {
     return (
-      <div style={styles.container}>
-        <div style={styles.card}>
-          <h2>Project not found</h2>
-          <button style={styles.secondaryButton} onClick={handleGoBack}>
-            Back to Dashboard
-          </button>
+      <div>
+        <NavigationBar />
+        <div style={{...styles.container, paddingTop: '70px'}}>
+          <div style={styles.card}>
+            <h2>Project not found</h2>
+            <button style={styles.secondaryButton} onClick={handleGoBack}>
+              Back to Dashboard
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div style={styles.container}>
+    <div>
+      <NavigationBar />
+      <div style={{...styles.container, paddingTop: '70px'}}>
       <div style={styles.card}>
         <h1 style={styles.title}>{project.projectName}</h1>
         <p style={styles.subtitle}>Project ID: {project.projectId}</p>
@@ -239,6 +248,7 @@ function ProjectDashboard() {
           <button style={styles.secondaryButton} onClick={handleLogout}>
             Logout
           </button>
+        </div>
         </div>
       </div>
     </div>
